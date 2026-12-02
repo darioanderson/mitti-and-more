@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Login or Sign Up — Mitti & More</title>
+<meta name="description" content="Login or create your Mitti & More account."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#FBF4EE;
+  --linen-deep:#F2E6DA;
+  --sand:#F0DCC8;
+  --clay:#C98A72;
+  --clay-deep:#B06F58;
+  --rose:#E8B4B8;
+  --rose-deep:#D89498;
+  --sage:#A9C2A2;
+  --espresso:#3D2B24;
+  --taupe:#9C8174;
+  --taupe-light:#C2AC9F;
+  --line:rgba(61,43,36,.12);
+  --line-light:rgba(61,43,36,.07);
+  --display:'Fraunces',serif;
+  --body:'Outfit',system-ui,sans-serif;
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:28px;
+  --sh:0 12px 40px rgba(61,43,36,.10);
+  --sh-lg:0 24px 70px rgba(61,43,36,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--linen);
+  color:var(--espresso);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05}
+input{font-family:inherit}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}
+@media(min-width:768px){.container{padding:0 48px}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--clay-deep);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+}
+
+/* ─── NAV ─── */
+.nav{padding:22px 0;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--display);font-size:24px;font-weight:500}
+.logo em{font-style:italic;color:var(--clay-deep)}
+.back-link{font-size:13px;display:flex;align-items:center;gap:8px;color:var(--taupe);transition:color .25s}
+.back-link:hover{color:var(--clay-deep)}
+.back-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ─── PAGE LAYOUT ─── */
+.auth-wrap{min-height:calc(100vh - 86px);display:grid;grid-template-columns:1fr;align-items:center;padding:50px 0}
+@media(min-width:980px){.auth-wrap{grid-template-columns:1fr 1fr;gap:20px}}
+
+/* ─── LEFT: BRAND / MASCOT SIDE ─── */
+.brand-side{display:none;position:relative;align-items:center;justify-content:center;height:100%;min-height:560px}
+@media(min-width:980px){.brand-side{display:flex}}
+.brand-side-bg{position:absolute;inset:40px;border-radius:var(--r-lg);background:
+  radial-gradient(ellipse 80% 70% at 70% 20%, rgba(232,180,184,.35), transparent 55%),
+  radial-gradient(ellipse 70% 60% at 15% 80%, rgba(201,138,114,.28), transparent 55%),
+  var(--sand);
+  overflow:hidden;
+}
+.brand-quote{position:relative;z-index:2;text-align:center;padding:0 60px;max-width:420px}
+.brand-quote .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:18px}
+.brand-quote .eyebrow::before{content:"";width:22px;height:1px;background:var(--clay-deep)}
+.brand-quote h2{font-size:clamp(28px,3.4vw,38px);font-style:italic;font-weight:400;line-height:1.3;margin-bottom:18px}
+.brand-quote h2 em{color:var(--clay-deep);font-style:italic}
+.brand-quote p{font-size:14px;color:var(--taupe);font-weight:300}
+
+/* ─── 3D MASCOT STAGE (idle, sits on brand side) ─── */
+.mascot-stage{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:180px;height:180px;perspective:700px}
+.mascot-3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:idleSway 4s ease-in-out infinite}
+@keyframes idleSway{0%,100%{transform:rotateY(-8deg) rotateX(2deg)}50%{transform:rotateY(8deg) rotateX(-2deg)}}
+.cup-body{position:absolute;width:90px;height:80px;left:50%;top:60px;margin-left:-45px;border-radius:8px 8px 30px 30px;background:linear-gradient(155deg,#FFFFFF 0%,#F6F1EA 55%,#E2D8CC 100%);box-shadow:inset -8px -8px 16px rgba(176,111,88,.15), 0 14px 24px rgba(61,43,36,.18);transform:translateZ(10px)}
+.cup-body::after{content:"";position:absolute;inset:6px 8px;border-radius:6px 6px 24px 24px;border:2px solid rgba(201,138,114,.25)}
+.cup-handle{position:absolute;width:30px;height:38px;right:-18px;top:78px;border:8px solid #F6F1EA;border-left:none;border-radius:0 50% 50% 0;box-shadow:4px 0 8px rgba(61,43,36,.1);transform:translateZ(6px)}
+.cup-face{position:absolute;left:50%;top:78px;margin-left:-30px;width:60px;transform:translateZ(14px)}
+.cup-eye{position:absolute;width:7px;height:9px;border-radius:50%;background:var(--espresso);transition:height .15s}
+.cup-eye.left{left:8px;top:0}
+.cup-eye.right{left:38px;top:0}
+.cup-blush{position:absolute;width:11px;height:7px;border-radius:50%;background:var(--rose);opacity:.7}
+.cup-blush.left{left:-2px;top:14px}
+.cup-blush.right{left:48px;top:14px}
+.cup-mouth{position:absolute;left:20px;top:16px;width:18px;height:9px;border-bottom:3px solid var(--espresso);border-radius:0 0 50% 50%}
+.steam{position:absolute;width:5px;height:24px;background:linear-gradient(to top, rgba(201,138,114,.5), transparent);border-radius:50%;top:42px;filter:blur(1px)}
+.steam.s1{left:62px;animation:steamRise 3s ease-in-out infinite}
+.steam.s2{left:78px;animation:steamRise 3s ease-in-out infinite 1s}
+.steam.s3{left:94px;animation:steamRise 3s ease-in-out infinite 2s}
+@keyframes steamRise{0%{opacity:0;transform:translateY(0) scale(1)}30%{opacity:.6}100%{opacity:0;transform:translateY(-26px) scale(1.4)}}
+.mascot-shadow{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:90px;height:14px;border-radius:50%;background:radial-gradient(ellipse, rgba(61,43,36,.18), transparent 75%);filter:blur(2px)}
+
+/* ─── RIGHT: FORM CARD ─── */
+.form-side{display:flex;align-items:center;justify-content:center;padding:0 20px}
+.auth-card{width:100%;max-width:420px;position:relative}
+.auth-head{margin-bottom:30px}
+.auth-head .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:14px}
+.auth-head .eyebrow::before{content:"";width:22px;height:1px;background:var(--clay-deep)}
+.auth-head h1{font-size:clamp(32px,4vw,42px);margin-bottom:8px}
+.auth-head h1 em{font-style:italic;color:var(--clay-deep)}
+.auth-head p{font-size:14px;color:var(--taupe);font-weight:300}
+
+/* Tabs */
+.tab-row{display:flex;background:var(--linen-deep);border-radius:999px;padding:5px;margin-bottom:28px;position:relative}
+.tab-btn{flex:1;text-align:center;padding:12px;font-size:13px;letter-spacing:.04em;font-weight:500;border-radius:999px;position:relative;z-index:2;color:var(--taupe);transition:color .3s}
+.tab-btn.active{color:var(--linen)}
+.tab-pill{position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:calc(100% - 10px);background:var(--espresso);border-radius:999px;transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:1}
+.tab-pill.signup{transform:translateX(100%)}
+
+/* Forms */
+.form-panel{display:none}
+.form-panel.active{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;letter-spacing:.05em;color:var(--taupe);margin-bottom:7px;font-weight:500}
+.field-input-wrap{position:relative}
+.field input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--linen);font-size:14px;color:var(--espresso);transition:border-color .25s,box-shadow .25s}
+.field input::placeholder{color:var(--taupe-light)}
+.field input:focus{border-color:var(--clay-deep);box-shadow:0 0 0 3px rgba(201,138,114,.12);outline:none}
+.field input.error{border-color:#C0392B}
+.field-error{font-size:11px;color:#C0392B;margin-top:6px;display:none}
+.field-error.show{display:block}
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--taupe);font-size:11px;letter-spacing:.05em;cursor:pointer;background:none}
+.pw-toggle:hover{color:var(--clay-deep)}
+
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-extra{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:12px}
+.remember{display:flex;align-items:center;gap:8px;color:var(--taupe)}
+.remember input{width:15px;height:15px;accent-color:var(--clay-deep)}
+.forgot-link{color:var(--clay-deep);font-weight:500}
+.forgot-link:hover{text-decoration:underline}
+
+.btn-submit{width:100%;padding:16px;background:var(--espresso);color:var(--linen);border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-submit:hover{background:var(--clay-deep);transform:translateY(-2px)}
+.btn-submit:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.btn-submit .spinner{width:16px;height:16px;border:2px solid rgba(251,244,238,.4);border-top-color:var(--linen);border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn-submit.loading .spinner{display:inline-block}
+.btn-submit.loading .btn-label{opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.divider{display:flex;align-items:center;gap:14px;margin:26px 0;color:var(--taupe-light);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border:1.5px solid var(--line);border-radius:var(--r-sm);font-size:13px;font-weight:500;transition:all .25s;background:var(--linen)}
+.social-btn:hover{border-color:var(--clay-deep);background:var(--linen-deep)}
+.social-btn svg{width:18px;height:18px}
+
+.switch-line{text-align:center;font-size:13px;color:var(--taupe)}
+.switch-line button{color:var(--clay-deep);font-weight:500}
+.switch-line button:hover{text-decoration:underline}
+
+.terms-note{font-size:11px;color:var(--taupe-light);text-align:center;margin-top:18px;line-height:1.6}
+.terms-note a{color:var(--clay-deep);text-decoration:underline;text-underline-offset:2px}
+
+/* ─── PASSWORD STRENGTH ─── */
+.pw-strength{display:flex;gap:5px;margin-top:8px}
+.pw-strength span{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.pw-strength.weak span:nth-child(1){background:#C0392B}
+.pw-strength.medium span:nth-child(1),.pw-strength.medium span:nth-child(2){background:#D89498}
+.pw-strength.strong span{background:var(--sage)}
+.pw-hint{font-size:11px;color:var(--taupe-light);margin-top:6px}
+
+/* ─── OTP VERIFICATION STEP ─── */
+.otp-head{text-align:center;margin-bottom:26px}
+.otp-head .phone-display{font-family:var(--display);font-size:20px;color:var(--espresso);margin:6px 0 4px}
+.otp-head p{font-size:13px;color:var(--taupe);font-weight:300}
+.otp-inputs{display:flex;gap:10px;justify-content:center;margin-bottom:20px}
+.otp-inputs input{width:48px;height:56px;text-align:center;font-size:22px;font-family:var(--display);border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--linen);color:var(--espresso);transition:border-color .25s,box-shadow .25s}
+.otp-inputs input:focus{border-color:var(--clay-deep);box-shadow:0 0 0 3px rgba(201,138,114,.12);outline:none}
+.otp-inputs input.error{border-color:#C0392B}
+.otp-resend{text-align:center;font-size:12px;color:var(--taupe);margin-bottom:22px}
+.otp-resend button{color:var(--clay-deep);font-weight:500}
+.otp-resend button:hover{text-decoration:underline}
+.otp-resend button:disabled{color:var(--taupe-light);cursor:not-allowed;text-decoration:none}
+.otp-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--taupe);margin-bottom:18px;cursor:pointer;width:fit-content}
+.otp-back:hover{color:var(--clay-deep)}
+.otp-back svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.otp-error{font-size:12px;color:#C0392B;text-align:center;margin-bottom:14px;display:none}
+.otp-error.show{display:block}
+
+/* ═══════════════ SUCCESS / CHEERS OVERLAY ═══════════════ */
+.cheers-overlay{position:fixed;inset:0;background:rgba(61,43,36,.55);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.cheers-overlay.show{opacity:1;pointer-events:all}
+.cheers-card{background:var(--linen);border-radius:var(--r-lg);padding:50px 40px 40px;max-width:380px;width:90%;text-align:center;position:relative;transform:scale(.85) translateY(20px);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh-lg);overflow:hidden}
+.cheers-overlay.show .cheers-card{transform:scale(1) translateY(0)}
+
+/* Confetti */
+.confetti-piece{position:absolute;top:-10px;width:8px;height:14px;opacity:0;border-radius:2px}
+.cheers-overlay.show .confetti-piece{animation:confettiFall 1.8s ease-in forwards}
+
+/* 3D cheers stage: two mascot cups clinking */
+.cheers-stage{position:relative;width:100%;height:170px;margin-bottom:18px;perspective:800px}
+.cheers-cup{position:absolute;width:78px;height:96px;top:30px;transform-style:preserve-3d}
+.cheers-cup.left-cup{left:calc(50% - 86px)}
+.cheers-cup.right-cup{left:calc(50% + 8px)}
+.cheers-cup .cup-body{width:78px;height:70px;left:0;top:20px;margin-left:0;border-radius:6px 6px 26px 26px}
+.cheers-cup.left-cup .cup-body{background:linear-gradient(155deg,#FFFFFF 0%,#F6F1EA 55%,#E2D8CC 100%)}
+.cheers-cup.right-cup .cup-body{background:linear-gradient(155deg,#F3DCDD 0%,#E8B4B8 55%,#C98D92 100%)}
+.cheers-cup .cup-handle{right:-16px;top:36px;width:26px;height:32px}
+.cheers-cup.left-cup .cup-handle{border-color:#F6F1EA}
+.cheers-cup.right-cup .cup-handle{border-color:#E8B4B8;right:auto;left:-16px;border-right:none;border-left:8px solid #E8B4B8;border-radius:50% 0 0 50%}
+.cheers-cup .cup-face{left:8px;top:34px;width:50px}
+.cheers-cup .cup-eye{width:6px;height:8px}
+.cheers-cup .cup-eye.left{left:6px}
+.cheers-cup .cup-eye.right{left:32px}
+.cheers-cup .cup-blush{width:9px;height:6px}
+.cheers-cup .cup-blush.left{left:-2px;top:12px}
+.cheers-cup .cup-blush.right{left:40px;top:12px}
+.cheers-cup .cup-mouth{left:16px;top:14px;width:16px;height:8px}
+
+.cheers-overlay.show .cheers-cup.left-cup{animation:clinkLeft 1.1s ease-out .3s}
+.cheers-overlay.show .cheers-cup.right-cup{animation:clinkRight 1.1s ease-out .3s}
+@keyframes clinkLeft{
+  0%{transform:translateX(-40px) rotate(-25deg) rotateY(20deg);opacity:0}
+  45%{transform:translateX(0) rotate(-8deg) rotateY(10deg);opacity:1}
+  60%{transform:translateX(6px) rotate(-12deg) rotateY(10deg)}
+  75%{transform:translateX(-3px) rotate(-6deg) rotateY(10deg)}
+  100%{transform:translateX(0) rotate(-8deg) rotateY(10deg);opacity:1}
+}
+@keyframes clinkRight{
+  0%{transform:translateX(40px) rotate(25deg) rotateY(-20deg);opacity:0}
+  45%{transform:translateX(0) rotate(8deg) rotateY(-10deg);opacity:1}
+  60%{transform:translateX(-6px) rotate(12deg) rotateY(-10deg)}
+  75%{transform:translateX(3px) rotate(6deg) rotateY(-10deg)}
+  100%{transform:translateX(0) rotate(8deg) rotateY(-10deg);opacity:1}
+}
+.clink-spark{position:absolute;top:38px;left:50%;width:30px;height:30px;margin-left:-15px;opacity:0;transform:scale(.3)}
+.cheers-overlay.show .clink-spark{animation:sparkPop .6s ease-out .75s}
+@keyframes sparkPop{0%{opacity:0;transform:scale(.3) rotate(0deg)}40%{opacity:1;transform:scale(1.3) rotate(20deg)}100%{opacity:0;transform:scale(1.7) rotate(40deg)}}
+.clink-spark svg{width:100%;height:100%}
+
+.cheers-card h3{font-size:26px;margin-bottom:8px;opacity:0;animation:fadeInUp .5s ease forwards 1s}
+.cheers-card p{font-size:14px;color:var(--taupe);margin-bottom:26px;font-weight:300;opacity:0;animation:fadeInUp .5s ease forwards 1.15s}
+.cheers-card .btn-submit{opacity:0;animation:fadeInUp .5s ease forwards 1.3s}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes confettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0deg)}
+  100%{opacity:0;transform:translateY(220px) rotate(380deg)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="logo">Mitti<em> & </em>More</a>
+    <a href="/" class="back-link">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to shop
+    </a>
+  </div>
+</nav>
+
+<div class="auth-wrap container">
+
+  <!-- ═══ LEFT: BRAND SIDE WITH IDLE MASCOT ═══ -->
+  <div class="brand-side">
+    <div class="brand-side-bg">
+      <div class="brand-quote">
+        <span class="eyebrow">Welcome Back</span>
+        <h2>"Every cup we've shipped has a little <em>story</em> baked into the glaze."</h2>
+        <p>Join 4,200+ homes who've made the table a little more intentional.</p>
+      </div>
+      <div class="mascot-shadow"></div>
+      <div class="mascot-stage">
+        <div class="mascot-3d">
+          <div class="cup-body"></div>
+          <div class="cup-handle"></div>
+          <div class="cup-face">
+            <div class="cup-eye left"></div>
+            <div class="cup-eye right"></div>
+            <div class="cup-blush left"></div>
+            <div class="cup-blush right"></div>
+            <div class="cup-mouth"></div>
+          </div>
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT: FORM CARD ═══ -->
+  <div class="form-side">
+    <div class="auth-card">
+
+      <div class="tab-row">
+        <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Log In</button>
+        <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+        <div class="tab-pill" id="tabPill"></div>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div class="form-panel active" id="loginPanel">
+        <div class="auth-head">
+          <span class="eyebrow">Welcome Back</span>
+          <h1>Log in to your <em>table.</em></h1>
+          <p>Pick up right where you left off.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+            <div class="field-error" id="loginEmailError">Please enter a valid email address.</div>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="field-input-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password"/>
+              <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)">Show</button>
+            </div>
+            <div class="field-error" id="loginPasswordError">Password is required.</div>
+          </div>
+          <div class="form-extra">
+            <label class="remember"><input type="checkbox"/> Remember me</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-submit" id="loginSubmitBtn">
+            <span class="spinner"></span>
+            <span class="btn-label">Log In</span>
+          </button>
+        </form>
+
+        <div class="divider">or continue with</div>
+        <div class="social-row">
+          <button class="social-btn" onclick="socialAuth('Google')">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.97 10.97 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="socialAuth('Instagram')">
+            <svg viewBox="0 0 24 24"><defs><radialGradient id="igGradLogin" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGradLogin)"/><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="rgba(0,0,0,.04)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff"/></svg>
+            Instagram
+          </button>
+        </div>
+
+        <p class="switch-line">New to Mitti &amp; More? <button type="button" onclick="switchTab('signup')">Create an account</button></p>
+      </div>
+
+      <!-- ── SIGNUP FORM ── -->
+      <div class="form-panel" id="signupPanel">
+        <div class="auth-head">
+          <span class="eyebrow">Join Us</span>
+          <h1>Set your <em>table.</em></h1>
+          <p>Create an account to track orders, save favourites, and get 10% off your first piece.</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Your name" autocomplete="name"/>
+            <div class="field-error" id="signupNameError">Please enter your name.</div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="signupEmail">Email Address</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email"/>
+              <div class="field-error" id="signupEmailError">Enter a valid email.</div>
+            </div>
+            <div class="field">
+              <label for="signupPhone">Phone Number</label>
+              <input type="tel" id="signupPhone" placeholder="98765 43210" autocomplete="tel"/>
+              <div class="field-error" id="signupPhoneError">Enter a valid 10-digit number.</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <div class="field-input-wrap">
+              <input type="password" id="signupPassword" placeholder="At least 8 characters" autocomplete="new-password"/>
+              <button type="button" class="pw-toggle" onclick="togglePw('signupPassword', this)">Show</button>
+            </div>
+            <div class="pw-strength" id="pwStrength"><span></span><span></span><span></span></div>
+            <div class="pw-hint">Use 8+ characters with a number and a symbol for a stronger password.</div>
+            <div class="field-error" id="signupPasswordError">Password must be at least 8 characters.</div>
+          </div>
+          <button type="submit" class="btn-submit" id="signupSubmitBtn">
+            <span class="spinner"></span>
+            <span class="btn-label">Create Account</span>
+          </button>
+        </form>
+
+        <div class="divider">or continue with</div>
+        <div class="social-row">
+          <button class="social-btn" onclick="socialAuth('Google')">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.97 10.97 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="socialAuth('Instagram')">
+            <svg viewBox="0 0 24 24"><defs><radialGradient id="igGradSignup" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGradSignup)"/><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="rgba(0,0,0,.04)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff"/></svg>
+            Instagram
+          </button>
+        </div>
+
+        <p class="terms-note">By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+        <p class="switch-line" style="margin-top:14px">Already have an account? <button type="button" onclick="switchTab('login')">Log in</button></p>
+      </div>
+
+      <!-- ── OTP VERIFICATION (shown after signup form is submitted) ── -->
+      <div class="form-panel" id="otpPanel">
+        <div class="otp-back" onclick="backToSignup()">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back
+        </div>
+        <div class="otp-head">
+          <span class="eyebrow">Verify Your Number</span>
+          <h1>Enter the code</h1>
+          <div class="phone-display" id="otpPhoneDisplay">+91 98765 43210</div>
+          <p>We've sent a 4-digit code to this number.</p>
+        </div>
+
+        <form id="otpForm" novalidate>
+          <div class="otp-inputs">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="0"/>
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="1"/>
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="2"/>
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="3"/>
+          </div>
+          <div class="otp-error" id="otpError">That code didn't match. Please try again.</div>
+          <div class="otp-resend">
+            Didn't get it? <button type="button" id="resendBtn" onclick="resendOtp()">Resend code</button>
+            <span id="resendTimer" style="display:none">Resend in <b id="resendSeconds">30</b>s</span>
+          </div>
+          <button type="submit" class="btn-submit" id="otpSubmitBtn">
+            <span class="spinner"></span>
+            <span class="btn-label">Verify &amp; Create Account</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHEERS SUCCESS OVERLAY ═══ -->
+<div class="cheers-overlay" id="cheersOverlay">
+  <div class="cheers-card">
+    <div class="cheers-stage" id="confettiStage">
+      <div class="cheers-cup left-cup">
+        <div class="cup-body"></div>
+        <div class="cup-handle"></div>
+        <div class="cup-face">
+          <div class="cup-eye left"></div>
+          <div class="cup-eye right"></div>
+          <div class="cup-blush left"></div>
+          <div class="cup-blush right"></div>
+          <div class="cup-mouth"></div>
+        </div>
+      </div>
+      <div class="cheers-cup right-cup">
+        <div class="cup-body"></div>
+        <div class="cup-handle"></div>
+        <div class="cup-face">
+          <div class="cup-eye left"></div>
+          <div class="cup-eye right"></div>
+          <div class="cup-blush left"></div>
+          <div class="cup-blush right"></div>
+          <div class="cup-mouth"></div>
+        </div>
+      </div>
+      <div class="clink-spark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D89498" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
+      </div>
+    </div>
+    <h3 id="cheersTitle">Cheers, Riya! 🎉</h3>
+    <p id="cheersSubtitle">Your account is ready. Let's set your table.</p>
+    <button class="btn-submit" onclick="closeCheers()">
+      <span class="btn-label">Start Shopping</span>
+    </button>
+  </div>
+</div>
+
+<script>
+// ─── TAB SWITCHING ───
+function switchTab(which){
+  const loginTab = document.getElementById('loginTab');
+  const signupTab = document.getElementById('signupTab');
+  const loginPanel = document.getElementById('loginPanel');
+  const signupPanel = document.getElementById('signupPanel');
+  const pill = document.getElementById('tabPill');
+
+  if(which === 'login'){
+    loginTab.classList.add('active'); signupTab.classList.remove('active');
+    loginPanel.classList.add('active'); signupPanel.classList.remove('active');
+    pill.classList.remove('signup');
+  } else {
+    signupTab.classList.add('active'); loginTab.classList.remove('active');
+    signupPanel.classList.add('active'); loginPanel.classList.remove('active');
+    pill.classList.add('signup');
+  }
+}
+
+// ─── PASSWORD VISIBILITY TOGGLE ───
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  if(inp.type === 'password'){ inp.type = 'text'; btn.textContent = 'Hide'; }
+  else { inp.type = 'password'; btn.textContent = 'Show'; }
+}
+
+// ─── VALIDATION HELPERS ───
+function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function isValidPhone(v){ return /^[6-9]\d{9}$/.test(v.replace(/\D/g,'')); }
+
+function setError(inputId, errorId, show){
+  document.getElementById(inputId).classList.toggle('error', show);
+  document.getElementById(errorId).classList.toggle('show', show);
+}
+
+// ─── PASSWORD STRENGTH METER ───
+const signupPw = document.getElementById('signupPassword');
+signupPw.addEventListener('input', () => {
+  const v = signupPw.value;
+  const meter = document.getElementById('pwStrength');
+  let score = 0;
+  if(v.length >= 8) score++;
+  if(/\d/.test(v)) score++;
+  if(/[^A-Za-z0-9]/.test(v) || /[A-Z]/.test(v)) score++;
+  meter.classList.remove('weak','medium','strong');
+  if(v.length === 0) return;
+  if(score <= 1) meter.classList.add('weak');
+  else if(score === 2) meter.classList.add('medium');
+  else meter.classList.add('strong');
+});
+
+// ─── LOGIN SUBMIT ───
+document.getElementById('loginForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  let valid = true;
+
+  if(!isValidEmail(email)){ setError('loginEmail','loginEmailError',true); valid = false; }
+  else setError('loginEmail','loginEmailError',false);
+
+  if(!pw){ setError('loginPassword','loginPasswordError',true); valid = false; }
+  else setError('loginPassword','loginPasswordError',false);
+
+  if(!valid) return;
+
+  const btn = document.getElementById('loginSubmitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try{
+    // ── Replace with real API call once backend is connected ──
+    // const res = await fetch('/api/auth/login', {
+    //   method: 'POST', headers: {'Content-Type':'application/json'},
+    //   body: JSON.stringify({ email, password: pw })
+    // });
+    // const data = await res.json();
+    // if(!data.success) throw new Error(data.message);
+    // localStorage.setItem('token', data.token);
+
+    await new Promise(r => setTimeout(r, 900)); // simulate network delay
+    showCheers('Welcome back!', "Good to see you again. Let's pick up where you left off.");
+  } catch(err){
+    alert(err.message || 'Login failed. Please try again.');
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+});
+
+// ─── SIGNUP: STORE PENDING DATA + SEND OTP ───
+let pendingSignup = null; // holds form data while phone is verified
+let resendCountdownInterval = null;
+
+document.getElementById('signupForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const phone = document.getElementById('signupPhone').value.trim();
+  const pw = document.getElementById('signupPassword').value;
+  let valid = true;
+
+  if(!name){ setError('signupName','signupNameError',true); valid = false; }
+  else setError('signupName','signupNameError',false);
+
+  if(!isValidEmail(email)){ setError('signupEmail','signupEmailError',true); valid = false; }
+  else setError('signupEmail','signupEmailError',false);
+
+  if(!isValidPhone(phone)){ setError('signupPhone','signupPhoneError',true); valid = false; }
+  else setError('signupPhone','signupPhoneError',false);
+
+  if(pw.length < 8){ setError('signupPassword','signupPasswordError',true); valid = false; }
+  else setError('signupPassword','signupPasswordError',false);
+
+  if(!valid) return;
+
+  const btn = document.getElementById('signupSubmitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try{
+    // ── Replace with real API call: request an OTP be sent to this phone ──
+    // const res = await fetch('/api/auth/send-otp', {
+    //   method: 'POST', headers: {'Content-Type':'application/json'},
+    //   body: JSON.stringify({ phone })
+    // });
+    // const data = await res.json();
+    // if(!data.success) throw new Error(data.message);
+
+    await new Promise(r => setTimeout(r, 800)); // simulate network delay
+
+    pendingSignup = { name, email, phone, password: pw };
+    document.getElementById('otpPhoneDisplay').textContent = '+91 ' + phone.replace(/(\d{5})(\d{5})/, '$1 $2');
+    showOtpPanel();
+  } catch(err){
+    alert(err.message || 'Could not send verification code. Please try again.');
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+});
+
+function showOtpPanel(){
+  document.getElementById('signupPanel').classList.remove('active');
+  document.getElementById('otpPanel').classList.add('active');
+  document.querySelectorAll('.otp-digit').forEach(inp => inp.value = '');
+  setTimeout(() => document.querySelector('.otp-digit[data-index="0"]').focus(), 100);
+  startResendTimer();
+}
+
+function backToSignup(){
+  document.getElementById('otpPanel').classList.remove('active');
+  document.getElementById('signupPanel').classList.add('active');
+  if(resendCountdownInterval) clearInterval(resendCountdownInterval);
+}
+
+// ─── OTP INPUT AUTO-ADVANCE ───
+document.querySelectorAll('.otp-digit').forEach((input, idx) => {
+  input.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,1);
+    this.classList.remove('error');
+    document.getElementById('otpError').classList.remove('show');
+    if(this.value && idx < 3){
+      document.querySelector(`.otp-digit[data-index="${idx+1}"]`).focus();
+    }
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Backspace' && !this.value && idx > 0){
+      document.querySelector(`.otp-digit[data-index="${idx-1}"]`).focus();
+    }
+  });
+  input.addEventListener('paste', function(e){
+    e.preventDefault();
+    const digits = (e.clipboardData.getData('text') || '').replace(/\D/g,'').slice(0,4).split('');
+    document.querySelectorAll('.otp-digit').forEach((inp, i) => { inp.value = digits[i] || ''; });
+    const lastFilled = Math.min(digits.length, 4) - 1;
+    if(lastFilled >= 0) document.querySelector(`.otp-digit[data-index="${Math.min(lastFilled,3)}"]`).focus();
+  });
+});
+
+// ─── RESEND TIMER ───
+function startResendTimer(){
+  const resendBtn = document.getElementById('resendBtn');
+  const timerEl = document.getElementById('resendTimer');
+  const secondsEl = document.getElementById('resendSeconds');
+  let seconds = 30;
+  resendBtn.style.display = 'none';
+  timerEl.style.display = 'inline';
+  secondsEl.textContent = seconds;
+
+  if(resendCountdownInterval) clearInterval(resendCountdownInterval);
+  resendCountdownInterval = setInterval(() => {
+    seconds--;
+    secondsEl.textContent = seconds;
+    if(seconds <= 0){
+      clearInterval(resendCountdownInterval);
+      timerEl.style.display = 'none';
+      resendBtn.style.display = 'inline';
+    }
+  }, 1000);
+}
+
+async function resendOtp(){
+  // ── Replace with real API call to resend OTP ──
+  // await fetch('/api/auth/send-otp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone: pendingSignup.phone }) });
+  startResendTimer();
+}
+
+// ─── OTP FORM SUBMIT: VERIFY + CREATE ACCOUNT ───
+document.getElementById('otpForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const digits = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value);
+  const code = digits.join('');
+
+  if(code.length < 4){
+    document.querySelectorAll('.otp-digit').forEach(inp => { if(!inp.value) inp.classList.add('error'); });
+    document.getElementById('otpError').textContent = 'Please enter all 4 digits.';
+    document.getElementById('otpError').classList.add('show');
+    return;
+  }
+
+  const btn = document.getElementById('otpSubmitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try{
+    // ── Replace with real API calls: verify OTP, then create account ──
+    // const verifyRes = await fetch('/api/auth/verify-otp', {
+    //   method: 'POST', headers: {'Content-Type':'application/json'},
+    //   body: JSON.stringify({ phone: pendingSignup.phone, code })
+    // });
+    // const verifyData = await verifyRes.json();
+    // if(!verifyData.success) throw new Error(verifyData.message || 'Incorrect code');
+    //
+    // const res = await fetch('/api/auth/register', {
+    //   method: 'POST', headers: {'Content-Type':'application/json'},
+    //   body: JSON.stringify(pendingSignup)
+    // });
+    // const data = await res.json();
+    // if(!data.success) throw new Error(data.message);
+    // localStorage.setItem('token', data.token);
+
+    await new Promise(r => setTimeout(r, 900)); // simulate network delay
+
+    if(resendCountdownInterval) clearInterval(resendCountdownInterval);
+    const firstName = pendingSignup.name.split(' ')[0];
+    showCheers(`Cheers, ${firstName}! 🎉`, 'Your account is ready. Welcome to the table.');
+  } catch(err){
+    document.querySelectorAll('.otp-digit').forEach(inp => inp.classList.add('error'));
+    document.getElementById('otpError').textContent = err.message || "That code didn't match. Please try again.";
+    document.getElementById('otpError').classList.add('show');
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+});
+
+// ─── SOCIAL AUTH PLACEHOLDER ───
+function socialAuth(provider){
+  alert(provider + ' login will be connected once backend OAuth is set up.');
+}
+
+// ─── CHEERS OVERLAY + CONFETTI ───
+function showCheers(title, subtitle){
+  document.getElementById('cheersTitle').textContent = title;
+  document.getElementById('cheersSubtitle').textContent = subtitle;
+  spawnConfetti();
+  document.getElementById('cheersOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheers(){
+  document.getElementById('cheersOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  // Redirect to homepage once this page is live inside the real site
+  window.location.href = '/';
+}
+
+function spawnConfetti(){
+  const stage = document.getElementById('confettiStage');
+  document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+  const colors = ['#C98A72','#E8B4B8','#A9C2A2','#D89498','#F0DCC8'];
+  for(let i = 0; i < 18; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (10 + Math.random()*80) + '%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay = (Math.random()*0.4) + 's';
+    piece.style.transform = `rotate(${Math.random()*360}deg)`;
+    stage.appendChild(piece);
+  }
+}
+
+// Close overlay on backdrop click (not on card click)
+document.getElementById('cheersOverlay').addEventListener('click', function(e){
+  if(e.target === this) closeCheers();
+});
+</script>
+</body>
+</html>

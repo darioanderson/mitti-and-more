@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hand-Glazed Serving Bowl | Mitti & More</title>
+<meta name="description" content="Hand-glazed ceramic serving bowl, thrown and fired by artisans in India."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#FBF4EE; --linen-deep:#F2E6DA; --sand:#F0DCC8;
+  --clay:#C98A72; --clay-deep:#B06F58;
+  --rose:#E8B4B8; --rose-deep:#D89498; --sage:#A9C2A2;
+  --espresso:#3D2B24; --taupe:#9C8174; --taupe-light:#C2AC9F;
+  --line:rgba(61,43,36,.12); --line-light:rgba(61,43,36,.07);
+  --display:'Fraunces',serif; --body:'Outfit',system-ui,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:28px;
+  --sh:0 12px 40px rgba(61,43,36,.10); --sh-lg:0 24px 70px rgba(61,43,36,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--linen);color:var(--espresso);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.05}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}
+@media(min-width:768px){.container{padding:0 48px}}
+@media(min-width:1200px){.container{padding:0 60px}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--clay-deep);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px 26px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .35s cubic-bezier(.4,0,.2,1);border-radius:999px;white-space:nowrap}
+.btn-dark{background:var(--espresso);color:var(--linen)}
+.btn-dark:hover{background:var(--clay-deep);transform:translateY(-2px)}
+.btn-outline{border:1.4px solid var(--espresso);color:var(--espresso)}
+.btn-outline:hover{border-color:var(--clay-deep);color:var(--clay-deep)}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,244,238,.96);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:16px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--display);font-size:26px;font-weight:500;letter-spacing:.01em}
+.logo em{font-style:italic;color:var(--clay-deep)}
+.nav-links{display:none;gap:34px;list-style:none}
+@media(min-width:1040px){.nav-links{display:flex}}
+.nav-links a{font-size:13px;letter-spacing:.04em;position:relative;padding:6px 0;color:var(--espresso)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--clay-deep);transition:width .4s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--clay-deep)}
+.nav-icons{display:flex;align-items:center;gap:4px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .25s;position:relative;color:var(--espresso)}
+.icon-btn:hover{background:rgba(201,138,114,.14)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.cart-badge{position:absolute;top:5px;right:5px;background:var(--clay-deep);color:#fff;font-size:9px;font-weight:600;min-width:15px;height:15px;border-radius:50%;display:grid;place-items:center;padding:0 3px}
+.hamburger{display:grid}
+@media(min-width:1040px){.hamburger{display:none}}
+
+/* BREADCRUMB */
+.crumb-bar{padding:16px 0;border-bottom:1px solid var(--line-light)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--taupe);letter-spacing:.03em;flex-wrap:wrap}
+.crumb a:hover{color:var(--clay-deep)}
+.crumb span.sep{opacity:.5}
+.crumb span.cur{color:var(--espresso)}
+
+/* PRODUCT LAYOUT */
+.pd-wrap{padding:40px 0 100px;display:grid;grid-template-columns:1fr;gap:44px}
+@media(min-width:900px){.pd-wrap{grid-template-columns:1fr 1fr;gap:60px}}
+
+/* GALLERY */
+.gallery-main{position:relative;aspect-ratio:1/1;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(155deg,var(--linen-deep),var(--sand));display:grid;place-items:center;margin-bottom:14px;box-shadow:var(--sh)}
+.gallery-main svg{width:34%;height:34%;stroke:rgba(61,43,36,.26);fill:none;stroke-width:1}
+.gallery-main .ph-tag{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(61,43,36,.4)}
+.gallery-main .tag-pill{position:absolute;top:18px;left:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;font-weight:500;background:var(--clay-deep);color:#fff;z-index:2}
+.gallery-main .wish-btn-lg{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:all .3s}
+.gallery-main .wish-btn-lg:hover,.gallery-main .wish-btn-lg.active{background:var(--clay-deep);color:#fff}
+.gallery-main .wish-btn-lg svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.gallery-thumbs{display:flex;gap:12px}
+.thumb{width:74px;height:74px;border-radius:var(--r-sm);background:linear-gradient(155deg,var(--linen-deep),var(--sand));display:grid;place-items:center;cursor:pointer;border:1.6px solid transparent;transition:border-color .2s}
+.thumb.active{border-color:var(--clay-deep)}
+.thumb svg{width:40%;height:40%;stroke:rgba(61,43,36,.26);fill:none;stroke-width:1}
+
+/* INFO COLUMN */
+.pd-cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:10px;display:block}
+.pd-title{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+.pd-rating{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--taupe);margin-bottom:20px}
+.stars{color:var(--clay-deep);font-size:13px;letter-spacing:1px}
+.pd-rating a{text-decoration:underline;text-underline-offset:2px}
+.pd-rating a:hover{color:var(--clay-deep)}
+.pd-price{display:flex;align-items:baseline;gap:12px;font-size:30px;font-family:var(--display);margin-bottom:6px}
+.pd-price s{font-size:18px;color:var(--taupe);font-family:var(--body);font-weight:300}
+.pd-save{font-size:12px;color:var(--sage);background:rgba(169,194,162,.18);padding:3px 10px;border-radius:999px;font-weight:500;letter-spacing:.03em}
+.pd-tax{font-size:12px;color:var(--taupe);margin-bottom:26px}
+.pd-desc{font-size:14.5px;color:var(--taupe);font-weight:300;max-width:460px;margin-bottom:28px}
+
+.opt-block{margin-bottom:26px}
+.opt-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;gap:8px}
+.opt-label b{font-weight:500}
+.opt-label span{color:var(--taupe);text-transform:none;letter-spacing:0}
+.swatches{display:flex;gap:10px}
+.swatch{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);cursor:pointer;position:relative;transition:transform .2s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{outline:2px solid var(--clay-deep);outline-offset:3px}
+
+.qty-row{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.qty-stepper{display:flex;align-items:center;border:1.4px solid var(--line);border-radius:999px;overflow:hidden}
+.qty-stepper button{width:40px;height:44px;display:grid;place-items:center;font-size:16px;transition:background .2s}
+.qty-stepper button:hover{background:var(--linen-deep)}
+.qty-stepper span{width:40px;text-align:center;font-size:14px;font-weight:500}
+.stock-note{font-size:12.5px;display:flex;align-items:center;gap:7px}
+.stock-note.in{color:var(--sage)}
+.stock-note.low{color:var(--clay-deep)}
+.stock-note::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+.cta-row{display:flex;gap:14px;margin-bottom:30px}
+.cta-row .btn{flex:1}
+.cta-row .icon-only{flex:0 0 52px;width:52px;height:52px;padding:0;border-radius:50%;border:1.4px solid var(--line)}
+.cta-row .icon-only svg{width:18px;height:18px;stroke:var(--espresso);fill:none;stroke-width:1.7}
+.cta-row .icon-only.active{background:var(--clay-deep);border-color:var(--clay-deep)}
+.cta-row .icon-only.active svg{stroke:#fff}
+@media(max-width:400px){.cta-row{flex-wrap:wrap}.cta-row .btn{flex:1 1 100%}}
+
+.trust-mini{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--linen-deep);border-radius:var(--r-md);margin-bottom:10px}
+.trust-mini-item{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--espresso)}
+.trust-mini-item svg{width:18px;height:18px;stroke:var(--clay-deep);fill:none;stroke-width:1.6;flex-shrink:0}
+
+/* ACCORDION */
+.accordion{margin-top:14px;border-top:1px solid var(--line-light)}
+.acc-item{border-bottom:1px solid var(--line-light)}
+.acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 2px;font-size:14px;font-weight:500;text-align:left}
+.acc-head svg{width:15px;height:15px;stroke:var(--espresso);fill:none;stroke-width:1.8;transition:transform .3s;flex-shrink:0}
+.acc-item.open .acc-head svg{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-body-inner{padding:0 2px 20px;font-size:13.5px;color:var(--taupe);font-weight:300;line-height:1.8}
+.acc-body-inner ul{padding-left:18px}
+
+/* RELATED */
+.related-sec{padding:80px 0}
+.sec-head{margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-head h2 em{font-style:italic;color:var(--clay-deep)}
+.rel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:640px){.rel-grid{grid-template-columns:repeat(4,1fr)}}
+.pcard{flex-shrink:0;position:relative}
+.pcard-img{aspect-ratio:1/1.05;border-radius:var(--r-md);position:relative;overflow:hidden;margin-bottom:16px;background:var(--linen-deep)}
+.pcard-img .ph{position:absolute;inset:0;background:linear-gradient(155deg,var(--linen-deep),var(--sand));display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pcard-img .ph svg{width:38%;height:38%;stroke:rgba(61,43,36,.28);fill:none;stroke-width:1.1}
+.pcard:hover .pcard-img .ph{transform:scale(1.06)}
+.ph-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(61,43,36,.38)}
+.pcard-name{font-family:var(--display);font-size:17px;font-weight:500;margin-bottom:6px;transition:color .3s}
+.pcard:hover .pcard-name{color:var(--clay-deep)}
+.pcard-price{display:flex;align-items:center;gap:9px;font-size:14px}
+.pcard-rating{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--taupe);margin-bottom:7px}
+
+/* REVIEWS */
+.reviews-sec{padding:70px 0 90px;border-top:1px solid var(--line-light)}
+.rev-summary{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:44px}
+@media(min-width:760px){.rev-summary{grid-template-columns:260px 1fr}}
+.rev-score{text-align:center;padding:30px;background:var(--linen-deep);border-radius:var(--r-md)}
+.rev-score .big{font-family:var(--display);font-size:52px}
+.rev-score .stars{font-size:16px;margin:8px 0}
+.rev-score .cnt{font-size:12.5px;color:var(--taupe)}
+.rev-bars{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.rev-bar-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--taupe)}
+.rev-bar-track{flex:1;height:6px;background:var(--linen-deep);border-radius:99px;overflow:hidden}
+.rev-bar-fill{height:100%;background:var(--clay-deep);border-radius:99px}
+.rev-list{display:flex;flex-direction:column;gap:26px}
+.rev-item{padding-bottom:26px;border-bottom:1px solid var(--line-light)}
+.rev-item:last-child{border-bottom:none}
+.rev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.rev-name{font-weight:500;font-size:14px}
+.rev-verified{font-size:11px;color:var(--sage);display:inline-flex;align-items:center;gap:4px;margin-left:8px}
+.rev-date{font-size:12px;color:var(--taupe-light)}
+.rev-body{font-size:14px;color:var(--taupe);font-weight:300;line-height:1.75}
+
+/* FOOTER (shared) */
+footer{background:var(--espresso);color:var(--taupe-light);padding:70px 0 0;margin-top:0}
+.foot-top{display:grid;grid-template-columns:1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(min-width:768px){.foot-top{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.foot-brand .logo{color:var(--linen)}
+.foot-tagline{font-size:13px;margin:16px 0 20px;max-width:280px;font-weight:300;line-height:1.7}
+.foot-socials{display:flex;gap:10px}
+.soc-btn{width:36px;height:36px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:grid;place-items:center;transition:all .25s}
+.soc-btn:hover{background:var(--clay-deep);border-color:var(--clay-deep)}
+.soc-btn svg{width:15px;height:15px;stroke:var(--linen);fill:none;stroke-width:1.6}
+.foot-col-title{color:var(--linen);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.foot-col ul a{font-size:13.5px;transition:color .2s}
+.foot-col ul a:hover{color:var(--linen)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:26px 0;font-size:12px}
+.pay-icons{display:flex;gap:8px}
+.pay-ico{border:1px solid rgba(255,255,255,.15);border-radius:5px;padding:4px 9px;font-size:10px;letter-spacing:.05em}
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:40;width:52px;height:52px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 22px rgba(37,211,102,.4);transition:transform .3s}
+.wa-float:hover{transform:scale(1.08)}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--espresso);color:var(--linen);padding:14px 26px;border-radius:999px;font-size:13px;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.2,.8,.2,1);z-index:120;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px;stroke:var(--sage);fill:none;stroke-width:2}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">Mitti<em> & </em>More</a>
+    <ul class="nav-links">
+      <li><a href="shop.html" class="active">Shop All</a></li>
+      <li><a href="../index.html#decor">Home Decor</a></li>
+      <li><a href="../index.html#gifting">Gift Sets</a></li>
+      <li><a href="../index.html#story">Our Story</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7Z"/></svg></button>
+      <button class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <a href="account.html" class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <button class="icon-btn hamburger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ BREADCRUMB ═══ -->
+<div class="crumb-bar">
+  <div class="container crumb">
+    <a href="../index.html">Home</a><span class="sep">/</span>
+    <a href="shop.html">Shop All</a><span class="sep">/</span>
+    <a href="shop.html">Dinnerware</a><span class="sep">/</span>
+    <span class="cur">Hand-Glazed Serving Bowl</span>
+  </div>
+</div>
+
+<!-- ═══ PRODUCT ═══ -->
+<div class="container pd-wrap">
+
+  <!-- GALLERY -->
+  <div>
+    <div class="gallery-main" id="galleryMain">
+      <span class="tag-pill">Only 3 Left</span>
+      <button class="wish-btn-lg" id="wishBtnLg" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7Z"/></svg></button>
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 12V8a8 3 0 0 1 16 0v4"/><path d="M4 12a8 3 0 0 0 16 0"/></svg>
+      <div class="ph-tag">Photo coming soon</div>
+    </div>
+    <div class="gallery-thumbs">
+      <div class="thumb active" onclick="setThumb(this)"><svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 12V8a8 3 0 0 1 16 0v4"/><path d="M4 12a8 3 0 0 0 16 0"/></svg></div>
+      <div class="thumb" onclick="setThumb(this)"><svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 12V8a8 3 0 0 1 16 0v4"/></svg></div>
+      <div class="thumb" onclick="setThumb(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></div>
+      <div class="thumb" onclick="setThumb(this)"><svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 8a8 3 0 0 1 16 0"/></svg></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div>
+    <span class="pd-cat">Dinnerware · Serving</span>
+    <h1 class="pd-title">Hand-Glazed Serving Bowl</h1>
+    <div class="pd-rating">
+      <span class="stars">★★★★★</span>
+      <span>4.9</span>
+      <a href="#reviews">(115 reviews)</a>
+    </div>
+    <div class="pd-price">₹920 <s>₹1,150</s> <span class="pd-save">Save 20%</span></div>
+    <div class="pd-tax">Inclusive of all taxes · Free shipping over ₹999</div>
+    <p class="pd-desc">Wide-rimmed serving bowl, hand-thrown on the potter's wheel and reactive-glazed — every piece finishes with a slightly different glaze bloom, so no two bowls are quite alike.</p>
+
+    <div class="opt-block">
+      <div class="opt-label"><b>Colour</b> <span id="colorLabel">— Clay</span></div>
+      <div class="swatches">
+        <span class="swatch active" style="background:#C98A72" data-name="Clay" onclick="setSwatch(this)"></span>
+        <span class="swatch" style="background:#2C2C2C" data-name="Charcoal" onclick="setSwatch(this)"></span>
+        <span class="swatch" style="background:#F6F1EA;border-color:#ccc" data-name="Ivory" onclick="setSwatch(this)"></span>
+      </div>
+    </div>
+
+    <div class="qty-row">
+      <div class="qty-stepper">
+        <button onclick="stepQty(-1)" aria-label="Decrease quantity">–</button>
+        <span id="qtyVal">1</span>
+        <button onclick="stepQty(1)" aria-label="Increase quantity">+</button>
+      </div>
+      <span class="stock-note low">Only 3 left in stock</span>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-outline" onclick="addToCartPD()">Add to Cart</button>
+      <button class="btn btn-dark" onclick="buyNow()">Buy Now</button>
+    </div>
+
+    <div class="trust-mini">
+      <div class="trust-mini-item"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/></svg>Free shipping on orders above ₹999</div>
+      <div class="trust-mini-item"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M3 3v5h5M21 21v-5h-5"/></svg>Easy 7-day returns &amp; exchange</div>
+      <div class="trust-mini-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>100% handmade, quality checked</div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item open">
+        <button class="acc-head" onclick="toggleAcc(this)">Description &amp; Materials <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="acc-body" style="max-height:200px">
+          <div class="acc-body-inner">Stoneware clay, reactive glaze, fired to 1200°C for durability. Approx. 22cm diameter × 8cm height. Microwave and dishwasher safe on gentle cycle; hand wash recommended to preserve the glaze finish.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">Care Instructions <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul>
+              <li>Hand wash with mild soap for best results</li>
+              <li>Avoid sudden temperature changes</li>
+              <li>Not suitable for stovetop or oven use</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">Shipping &amp; Returns <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="acc-body">
+          <div class="acc-body-inner">Dispatched within 24–48 hours in protective, eco-friendly packaging. Free shipping on orders above ₹999. Easy 7-day returns if the piece arrives damaged or isn't right for you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RELATED PRODUCTS ═══ -->
+<section class="related-sec">
+  <div class="container">
+    <div class="sec-head">
+      <span class="pd-cat" style="margin-bottom:8px">You Might Also Like</span>
+      <h2>Complete the <em>set.</em></h2>
+    </div>
+    <div class="rel-grid">
+      <article class="pcard">
+        <div class="pcard-img"><div class="ph"><svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 12V8a8 3 0 0 1 16 0v4"/></svg></div><div class="ph-label">Photo coming soon</div></div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span>4.9 (138)</span></div>
+        <h4 class="pcard-name">Terracotta Dinner Plate</h4>
+        <div class="pcard-price"><b>₹310</b></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard-img"><div class="ph"><svg viewBox="0 0 24 24"><path d="M4 12a8 3 0 0 0 16 0"/><path d="M4 12V8a8 3 0 0 1 16 0v4"/></svg></div><div class="ph-label">Photo coming soon</div></div>
+        <div class="pcard-rating"><span class="stars">★★★★☆</span><span>4.7 (81)</span></div>
+        <h4 class="pcard-name">Fluted Side Plate Set</h4>
+        <div class="pcard-price"><b>₹630</b> <s>₹790</s></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard-img"><div class="ph"><svg viewBox="0 0 24 24"><path d="M6 8h10v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V8Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/></svg></div><div class="ph-label">Photo coming soon</div></div>
+        <div class="pcard-rating"><span class="stars">★★★★☆</span><span>4.6 (82)</span></div>
+        <h4 class="pcard-name">Speckled Stoneware Mug</h4>
+        <div class="pcard-price"><b>₹1010</b></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard-img"><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/></svg></div><div class="ph-label">Photo coming soon</div></div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span>4.5 (30)</span></div>
+        <h4 class="pcard-name">Salt &amp; Pepper Shakers</h4>
+        <div class="pcard-price"><b>₹449</b> <s>₹600</s></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews-sec" id="reviews">
+  <div class="container">
+    <div class="sec-head"><h2>Customer <em>Reviews.</em></h2></div>
+    <div class="rev-summary">
+      <div class="rev-score">
+        <div class="big">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="cnt">Based on 115 reviews</div>
+      </div>
+      <div class="rev-bars">
+        <div class="rev-bar-row"><span>5★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:82%"></div></div><span>94</span></div>
+        <div class="rev-bar-row"><span>4★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:12%"></div></div><span>14</span></div>
+        <div class="rev-bar-row"><span>3★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:4%"></div></div><span>5</span></div>
+        <div class="rev-bar-row"><span>2★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:1%"></div></div><span>1</span></div>
+        <div class="rev-bar-row"><span>1★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:1%"></div></div><span>1</span></div>
+      </div>
+    </div>
+    <div class="rev-list">
+      <div class="rev-item">
+        <div class="rev-top">
+          <div><span class="rev-name">Ananya R.</span><span class="rev-verified">✓ Verified Purchase</span></div>
+          <span class="rev-date">2 weeks ago</span>
+        </div>
+        <div class="stars" style="margin-bottom:6px">★★★★★</div>
+        <div class="rev-body">Bigger than I expected in the best way — perfect for serving salads for a family of four. The glaze finish photographs beautifully and feels lovely to hold.</div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-top">
+          <div><span class="rev-name">Karan M.</span><span class="rev-verified">✓ Verified Purchase</span></div>
+          <span class="rev-date">1 month ago</span>
+        </div>
+        <div class="stars" style="margin-bottom:6px">★★★★★</div>
+        <div class="rev-body">Arrived very well packaged, not a single chip. This is my second Mitti &amp; More piece and the quality is consistent — will be ordering the matching plates next.</div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-top">
+          <div><span class="rev-name">Priya S.</span><span class="rev-verified">✓ Verified Purchase</span></div>
+          <span class="rev-date">6 weeks ago</span>
+        </div>
+        <div class="stars" style="margin-bottom:6px">★★★★☆</div>
+        <div class="rev-body">Beautiful bowl, exactly as pictured. Docking one star only because delivery took a couple of days longer than the estimate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="../index.html" class="logo">Mitti<em> & </em>More</a>
+        <p class="foot-tagline">Curating handthrown ceramic dinnerware and home decor for the modern Indian home.</p>
+        <div class="foot-socials">
+          <a href="#" class="soc-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+          <a href="#" class="soc-btn" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 20l4-12"/><path d="M12 8c2 0 4 1.5 4 4s-2 4-4 4"/></svg></a>
+          <a href="#" class="soc-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-title">Shop</div>
+        <ul><li><a href="shop.html">Dinnerware</a></li><li><a href="../index.html#decor">Home Decor</a></li><li><a href="../index.html#gifting">Gift Sets</a></li><li><a href="shop.html">New Arrivals</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-title">Customer Care</div>
+        <ul><li><a href="#">Track My Order</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">FAQs</a></li><li><a href="#">WhatsApp Us</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-title">The Brand</div>
+        <ul><li><a href="../index.html#story">Our Story</a></li><li><a href="#">Artisans</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mitti &amp; More. Made with warmth in India 🇮🇳</span>
+      <div class="pay-icons"><span class="pay-ico">UPI</span><span class="pay-ico">GPay</span><span class="pay-ico">Paytm</span><span class="pay-ico">VISA</span><span class="pay-ico">COD</span></div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/91XXXXXXXXXX" class="wa-float" aria-label="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span id="toastText">Added to cart</span></div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>nav.classList.toggle('scrolled', scrollY>10), {passive:true});
+
+let cartCount = Number(localStorage.getItem('cartCount') || 0);
+document.getElementById('cartCount').textContent = cartCount;
+let qty = 1;
+function stepQty(d){
+  qty = Math.max(1, Math.min(3, qty + d)); // capped at stock of 3
+  document.getElementById('qtyVal').textContent = qty;
+}
+function setSwatch(el){
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('colorLabel').textContent = '— ' + el.dataset.name;
+}
+function setThumb(el){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('galleryMain').querySelector('svg:not(.wish-btn-lg svg)').outerHTML = el.querySelector('svg').outerHTML;
+}
+function toggleAcc(btn){
+  const item = btn.closest('.acc-item');
+  const body = item.querySelector('.acc-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i=>{ i.classList.remove('open'); i.querySelector('.acc-body').style.maxHeight = null; });
+  if(!isOpen){ item.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
+}
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function addToCartPD(){
+  cartCount += qty;
+  localStorage.setItem('cartCount', cartCount);
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast(qty + ' item' + (qty>1?'s':'') + ' added to cart');
+}
+function buyNow(){
+  cartCount += qty;
+  localStorage.setItem('cartCount', cartCount);
+  showToast('Redirecting to checkout…');
+  // TODO: wire to real checkout page once cart flow is built
+}
+</script>
+</body>
+</html>
